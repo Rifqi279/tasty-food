@@ -26,11 +26,11 @@
 <body class="bg-gray-50 text-gray-800 font-sans antialiased">
 
     @if(!Route::is('home'))
-    <header class="relative bg-cover bg-center h-100 flex flex-col justify-center py-6 px-12 text-white" style="background-image: url('{{ asset('assets/images/Group 70@2x.avif') }}');">
+    <header class="relative bg-cover bg-center h-100 flex flex-col justify-center py-6 px-12 text-white" style="background-image: url('{{ asset('assets/images/' . $profil->banner_image) }}');">
         <div class="absolute inset-0 bg-black/40 z-0"></div>
         
         <div class="absolute top-8 left-12 right-12 z-10 flex justify-between items-center">
-            <span class="text-2xl font-bold tracking-normal text-white">TASTY FOOD</span>
+            <span class="text-2xl font-bold tracking-normal text-white">{{ $profil->nama_perusahaan }}</span>
             <nav class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-widest text-gray-white">
                 <a href="{{ route('home') }}" class="hover:text-white">Home</a>
                 <a href="{{ route('tentang') }}" class="hover:text-white">Tentang</a>
@@ -56,26 +56,26 @@
 
             <!-- Tasty Food -->
             <div class="md:col-span-5 space-y-6">
-                <h3 class="text-xl font-bold tracking-wide">Tasty Food</h3>
+                <h3 class="text-xl font-bold tracking-wide">{{ $profil->nama_perusahaan }}</h3>
 
                 <p class="text-gray-400 text-xs leading-relaxed max-w-xs">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                {{ $profil->footer_description }}
                 </p>
 
                 <div class="flex items-center space-x-3 pt-2">
-                    <a href="#" class="hover:opacity-80 transition">
+                    <a href="{{ $profil->facebook_url }}" class="hover:opacity-80 transition">
                         <img src="{{ asset('assets/images/001-facebook@2x.avif') }}" alt="Facebook" class="w-8 h-8">
                     </a>
-                    <a href="#" class="hover:opacity-80 transition">
+                    <a href="{{ $profil->twitter_url }}" class="hover:opacity-80 transition">
                         <img src="{{ asset('assets/images/002-twitter@2x.avif') }}" alt="Twitter" class="w-8 h-8">
                     </a>
                 </div>
             </div>
 
             <!-- Useful Links -->
-            <div class="md:col-span-2 space-y-4">
+            <div class="md:col-span-2 space-y-6">
                 <h4 class="text-normal font-bold tracking-wide">Useful Links</h4>
-                <ul class="space-y-2 text-xs text-gray-200">
+                <ul class="space-y-6 text-xs text-gray-200">
                     <li><a href="#" class="hover:text-white">Blog</a></li>
                     <li><a href="#" class="hover:text-white">Hewan</a></li>
                     <li><a href="#" class="hover:text-white">Galeri</a></li>
@@ -84,9 +84,9 @@
             </div>
 
             <!-- Privacy -->
-            <div class="md:col-span-2 space-y-4">
+            <div class="md:col-span-2 space-y-6">
                 <h4 class="text-normal font-bold tracking-wide">Privacy</h4>
-                <ul class="space-y-2 text-xs text-gray-200">
+                <ul class="space-y-6 text-xs text-gray-200">
                     <li><a href="#" class="hover:text-white">Karir</a></li>
                     <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
                     <li><a href="#" class="hover:text-white">Kontak Kami</a></li>
@@ -95,32 +95,32 @@
             </div>
 
             <!-- Contact -->
-            <div class="md:col-span-3 space-y-4">
+            <div class="md:col-span-3 space-y-6">
                 <h4 class="text-normal font-bold tracking-wide">
                     Contact Info
                 </h4>
 
-                <ul class="space-y-3 text-xs text-gray-200">
+                <ul class="space-y-6 text-xs text-gray-200">
 
-                    <li class="flex items-center gap-3">
+                    <li class="flex items-start gap-3">
                         <img src="{{ asset('assets/images/ic_markunread_24px@2x.avif') }}"
                             alt="Email"
-                            class="w-3 h-3 object-contain">
-                        <span>tastyfood@gmail.com</span>
+                            class="w-3 h-3 object-contain mt-0.5">
+                        <span>{{ $profil->email }}</span>
                     </li>
 
-                    <li class="flex items-center gap-3">
+                    <li class="flex items-start gap-3">
                         <img src="{{ asset('assets/images/ic_call_24px@2x.avif') }}"
                             alt="Phone"
-                            class="w-3 h-3 object-contain">
-                        <span>+62 812 3456 7890</span>
+                            class="w-3 h-3 object-contain mt-0.5">
+                        <span>{{ $profil->telepon }}</span>
                     </li>
 
-                    <li class="flex items-center gap-3">
+                    <li class="flex items-start gap-3">
                         <img src="{{ asset('assets/images/ic_place_24px@2x.avif') }}"
                             alt="Location"
-                            class="w-3 h-3 object-contain">
-                        <span>Kota Bandung, Jawa Barat</span>
+                            class="w-3 h-3 object-contain mt-0.5">
+                        <span>{{ $profil->alamat }}</span>
                     </li>
 
                 </ul>
@@ -129,7 +129,7 @@
 
         <div class="flex justify-center items-center pt-8">
             <p class="text-xs text-gray-500 tracking-wider">
-                Copyright ©2023 All Rights Reserved.
+                Copyright © {{ date('Y') }} All Rights Reserved.
             </p>
         </div>
 </footer>

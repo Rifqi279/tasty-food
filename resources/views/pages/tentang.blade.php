@@ -11,16 +11,25 @@
 
                 <div class="md:w-1/2 space-y-6">
                     <h2 class="text-3xl font-bold text-gray-950 uppercase tracking-wide">
-                        TASTY FOOD
+                        {{ $profil->nama_perusahaan }}
                     </h2>
 
-                    <p class="text-xs text-gray-950 font-bold leading-relaxed">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at dignissim nunc, id maximus ex. Etiam nec dignissim elit, at dignissim enim. Integer massa diam, sed finibus id, finibus non elit. Phasellus ornare, augue eu rutrum commodo, dui diam convallis arcu, eget.
-                    </p>
+                    @php
+                        $paragraf = preg_split('/\R{2,}/', trim($profil->tentang_lengkap));
+                    @endphp
 
-                    <p class="text-xs text-gray-950 font-normal leading-relaxed">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at dignissim nunc, id maximus ex. Etiam nec dignissim elit, at dignissim enim. Integer massa diam, sed finibus id, finibus non elit. Phasellus ornare, augue eu rutrum commodo, dui diam convallis arcu, eget.
-                    </p>
+
+                    @if(isset($paragraf[0]))
+                        <p class="text-sm font-bold leading-relaxed text-gray-950">
+                            {{ $paragraf[0] }}
+                        </p>
+                    @endif
+
+                    @if(isset($paragraf[1]))
+                        <p class="mt-6 text-sm font-normal leading-relaxed text-gray-950">
+                            {{ $paragraf[1] }}
+                        </p>
+                    @endif
                 </div>
 
                 <div class="md:w-1/2 grid grid-cols-2 gap-2">
@@ -77,7 +86,7 @@
                     </h2>
 
                     <p class="text-xs text-gray-950 font-normal leading-relaxed">
-                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Vitae pellentesque sem placerat in id cursus mi. Tempus leo eu aenean sed diam urna tempor. Nec metus bibendum egestas iaculis massa nisl malesuada. Ut hendrerit semper vel class aptent taciti sociosqu. Conubia nostra inceptos himenaeos orci varius natoque penatibus. Montes nascetur ridiculus mus donec rhoncus eros lobortis. Maximus eget fermentum odio phasellus non purus est. Vestibulum fusce dictum risus blandit quis suspendisse aliquet. Ante condimentum neque at luctus nibh finibus facilisis. Ligula congue sollicitudin erat viverra ac tincidunt nam. Euismod quam justo lectus commodo augue arcu dignissim.
+                    {{ $profil->visi }}
                     </p>
 
                 </div>
@@ -101,7 +110,7 @@
                     </h2>
 
                     <p class="text-xs text-gray-950 font-normal leading-relaxed">
-                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Vitae pellentesque sem placerat in id cursus mi. Tempus leo eu aenean sed diam urna tempor. Nec metus bibendum egestas iaculis massa nisl malesuada. Ut hendrerit semper vel class aptent taciti sociosqu. Conubia nostra inceptos himenaeos orci varius natoque penatibus. Montes nascetur ridiculus mus donec rhoncus eros lobortis. Maximus eget fermentum odio phasellus non purus est. Vestibulum fusce dictum risus blandit quis suspendisse aliquet. Ante condimentum neque at luctus nibh finibus facilisis. Ligula congue sollicitudin erat viverra ac tincidunt nam. Euismod quam justo lectus commodo augue arcu dignissim.
+                    {{ $profil->misi }}
                     </p>
 
                 </div>
