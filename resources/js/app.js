@@ -1,3 +1,11 @@
+
+
+import Alpine from 'alpinejs';
+
+window.Alpine = Alpine;
+
+Alpine.start();
+
 import Swiper from "swiper";
 // 1. Tambahkan Autoplay di import modules
 import { Navigation, Autoplay } from "swiper/modules";
@@ -65,3 +73,8 @@ new Swiper(".galeriSwiper", {
         disableOnInteraction: false,
     },
 });
+
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+
+AOS.init();

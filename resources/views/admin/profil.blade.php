@@ -1,326 +1,344 @@
 @extends('layouts.admin')
-@section('title', 'Profil Perusahaan')
+
+@section('title', 'Profil Perusahaan — Tasty Food CMS')
 @section('page-title', 'Profil Perusahaan')
+
 @section('content')
 
-<div>
+{{-- Page Header --}}
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <div>
+        <h2 class="text-xl font-bold text-gray-900">Profil Perusahaan</h2>
+        <p class="text-sm text-gray-500 mt-0.5">Kelola informasi utama perusahaan yang ditampilkan pada seluruh halaman website.</p>
+    </div>
+</div>
 
-    <h1 class="text-3xl font-bold">
-        Profil Perusahaan
-    </h1>
+{{-- Alert Success --}}
+@if (session('success'))
+    <div class="mb-6 flex items-start gap-3 bg-white border border-green-200 rounded-xl px-4 py-3.5 shadow-sm">
+        <div class="flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center mt-0.5">
+            <svg class="w-3 h-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+        <p class="text-sm text-gray-700 font-medium">{{ session('success') }}</p>
+    </div>
+@endif
 
-    <p class="text-gray-500 mt-2">
-        Kelola informasi perusahaan yang ditampilkan pada website.
-    </p>
+<form action="{{ route('admin.profil.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+    @csrf
+    @method('PUT')
 
-    <form action="{{ route('admin.profil.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6 mt-8">
+    {{-- Section 1: Informasi Perusahaan --}}
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-base font-bold text-gray-800">Informasi Perusahaan</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Identitas utama nama merek atau entitas.</p>
+        </div>
 
-        @csrf
-        @method('PUT')
-        
-        {{-- Informasi Perusahaan --}}
-        <div class="bg-white rounded-xl shadow-md p-6">
-
-            <h2 class="text-xl font-semibold mb-6">
-                Informasi Perusahaan
-            </h2>
-
+        <div class="p-6">
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2" for="nama_perusahaan">
+                <label for="nama_perusahaan" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                     Nama Perusahaan
                 </label>
-
                 <input
+                    id="nama_perusahaan"
                     type="text"
                     name="nama_perusahaan"
                     value="{{ old('nama_perusahaan', $profil->nama_perusahaan) }}"
-                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
+                    placeholder="Masukkan nama perusahaan"
                 >
             </div>
+        </div>
+    </div>
 
+    {{-- Section 2: Hero & Banner --}}
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-base font-bold text-gray-800">Tampilan Hero & Banner</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Pengaturan teks dan gambar spanduk utama halaman depan.</p>
         </div>
 
-        {{-- Hero --}}
-        <div class="bg-white rounded-xl shadow-md p-6">
-
-            <h2 class="text-xl font-semibold mb-6">
-                Hero
-            </h2>
-
+        <div class="p-6 space-y-6">
+            {{-- Judul Hero --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2" for="hero">
+                <label for="hero_title" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                     Judul Hero
                 </label>
-
                 <input
+                    id="hero_title"
                     type="text"
                     name="hero_title"
                     value="{{ old('hero_title', $profil->hero_title) }}"
-                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
+                    placeholder="Judul utama hero section"
                 >
             </div>
 
-            <div class="mt-4">
-                <label class="block text-sm font-medium text-gray-700 mb-2">
+            {{-- Subtitle Hero --}}
+            <div>
+                <label for="hero_subtitle" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                     Subtitle Hero
                 </label>
-
                 <textarea
+                    id="hero_subtitle"
                     name="hero_subtitle"
                     rows="3"
-                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
+                    placeholder="Penjelasan singkat di bawah judul hero"
                 >{{ old('hero_subtitle', $profil->hero_subtitle) }}</textarea>
             </div>
-            
-            <div class="mt-4">
-                <label class="block text-sm font-medium text-gray-700 mb-2" for="hero_image">
-                    Gambar Hero
-                </label>
 
-                @if ($profil->hero_image)
-                    <img src="{{ asset('assets/images/' . $profil->hero_image) }}?t={{ time() }}" alt="Gambar Hero"
-                        class="w-64 h-auto mb-4"
+            {{-- Gambar Hero --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <div>
+                    <label for="hero_image" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                        Gambar Hero
+                    </label>
+
+                    @if ($profil->hero_image)
+                        <div class="mb-3 relative group w-fit">
+                            <img src="{{ asset('assets/images/' . $profil->hero_image) }}?t={{ time() }}" alt="Gambar Hero"
+                                class="w-48 h-32 object-cover rounded-xl border border-gray-200 shadow-sm">
+                            <span class="text-[10px] text-gray-400 mt-1 block">Preview saat ini</span>
+                        </div>
+                    @endif
+
+                    <input
+                        id="hero_image"
+                        type="file"
+                        name="hero_image"
+                        accept="image/*"
+                        class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-yellow-50 file:text-yellow-700 hover:file:bg-yellow-100 cursor-pointer border border-gray-200 rounded-xl bg-gray-50"
                     >
-                @endif
+                </div>
 
-                <input
-                    id="hero_image"
-                    type="file"
-                    name="hero_image"
-                    accept="image/*"
-                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
-                >
-            </div>
+                {{-- Banner --}}
+                <div>
+                    <label for="banner_image" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                        Gambar Banner Page
+                    </label>
 
-            <div class="mt-6">
-                <label class="block text-sm font-medium text-gray-700 mb-2" for="banner_image">
-                    Banner
-                </label>
+                    @if($profil->banner_image)
+                        <div class="mb-3 relative group w-fit">
+                            <img src="{{ asset('assets/images/' . $profil->banner_image) }}?t={{ time() }}" alt="Banner"
+                                class="w-48 h-32 object-cover rounded-xl border border-gray-200 shadow-sm">
+                            <span class="text-[10px] text-gray-400 mt-1 block">Preview saat ini</span>
+                        </div>
+                    @endif
 
-                @if($profil->banner_image)
-                    <img
-                        src="{{ asset('assets/images/' . $profil->banner_image) }}?t={{ time() }}" alt="Banner"
-                        class="w-48 rounded-lg mb-3"
+                    <input
+                        id="banner_image"
+                        type="file"
+                        name="banner_image"
+                        accept="image/*"
+                        class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-yellow-50 file:text-yellow-700 hover:file:bg-yellow-100 cursor-pointer border border-gray-200 rounded-xl bg-gray-50"
                     >
-                @endif
-
-                <input
-                    id="banner_image"
-                    type="file"
-                    name="banner_image"
-                    accept="image/*"
-                    class="w-full border-gray-300 rounded-md"
-                >
+                </div>
             </div>
         </div>
+    </div>
 
-        {{-- Tentang --}}
-        <div class="bg-white rounded-xl shadow-md p-6">
+    {{-- Section 3: Tentang & Visi Misi --}}
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-base font-bold text-gray-800">Tentang & Visi Misi</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Penjelasan narasi profil, visi, dan misi perusahaan.</p>
+        </div>
 
-            <h2 class="text-xl font-semibold mb-6">
-                Tentang
-            </h2>
+        <div class="p-6 space-y-6">
+            {{-- Tentang Singkat --}}
+            <div>
+                <label for="tentang_singkat" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    Tentang Singkat (Ringkasan)
+                </label>
+                <textarea
+                    id="tentang_singkat"
+                    name="tentang_singkat"
+                    rows="3"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
+                >{{ old('tentang_singkat', $profil->tentang_singkat) }}</textarea>
+            </div>
 
-            <div class="space-y-6">
+            {{-- Tentang Lengkap --}}
+            <div>
+                <label for="tentang_lengkap" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    Tentang Lengkap
+                </label>
+                <textarea
+                    id="tentang_lengkap"
+                    name="tentang_lengkap"
+                    rows="5"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
+                >{{ old('tentang_lengkap', $profil->tentang_lengkap) }}</textarea>
+            </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {{-- Visi --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="tentang_singkat">
-                        Tentang Singkat
+                    <label for="visi" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                        Visi Perusahaan
                     </label>
-
-                    <textarea
-                        id="tentang_singkat"
-                        name="tentang_singkat"
-                        rows="3"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
-                    >{{ old('tentang_singkat', $profil->tentang_singkat) }}</textarea>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="tentang_lengkap">
-                        Tentang Lengkap
-                    </label>
-
-                    <textarea
-                        id="tentang_lengkap"
-                        name="tentang_lengkap"
-                        rows="6"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
-                    >{{ old('tentang_lengkap', $profil->tentang_lengkap) }}</textarea>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="visi">
-                        Visi
-                    </label>
-
                     <textarea
                         id="visi"
                         name="visi"
                         rows="4"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                        class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
                     >{{ old('visi', $profil->visi) }}</textarea>
                 </div>
 
+                {{-- Misi --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="misi">
-                        Misi
+                    <label for="misi" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                        Misi Perusahaan
                     </label>
-
                     <textarea
                         id="misi"
                         name="misi"
-                        rows="5"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                        rows="4"
+                        class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
                     >{{ old('misi', $profil->misi) }}</textarea>
                 </div>
-
             </div>
+        </div>
+    </div>
 
+    {{-- Section 4: Informasi Kontak --}}
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-base font-bold text-gray-800">Informasi Kontak</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Detail alamat dan sarana komunikasi publik.</p>
         </div>
 
-        {{-- Kontak --}}
-        <div class="bg-white rounded-xl shadow-md p-6">
+        <div class="p-6 space-y-6">
+            {{-- Alamat --}}
+            <div>
+                <label for="alamat" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    Alamat Lengkap
+                </label>
+                <textarea
+                    id="alamat"
+                    name="alamat"
+                    rows="3"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
+                >{{ old('alamat', $profil->alamat) }}</textarea>
+            </div>
 
-            <h2 class="text-xl font-semibold mb-6">
-                Kontak
-            </h2>
-
-            <div class="space-y-6">
-
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {{-- Nomor Telepon --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="alamat">
-                        Alamat
-                    </label>
-
-                    <textarea
-                        id="alamat"
-                        name="alamat"
-                        rows="3"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
-                    >{{ old('alamat', $profil->alamat) }}</textarea>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="telepon">
+                    <label for="telepon" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                         Nomor Telepon
                     </label>
-
                     <input
                         id="telepon"
                         type="text"
                         name="telepon"
                         value="{{ old('telepon', $profil->telepon) }}"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                        class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
                     >
                 </div>
 
+                {{-- Email --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="email">
-                        Email
+                    <label for="email" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                        Email Perusahaan
                     </label>
-
                     <input
                         id="email"
                         type="email"
                         name="email"
                         value="{{ old('email', $profil->email) }}"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
-                    >
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="google_maps_url">
-                        Google Maps URL
-                    </label>
-
-                    <input
-                        id="google_maps_url"
-                        type="url"
-                        name="google_maps_url"
-                        value="{{ old('google_maps_url', $profil->google_maps_url) }}"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                        class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
                     >
                 </div>
             </div>
-        </div>
 
-        {{-- Footer --}}
-        <div class="bg-white rounded-xl shadow-md p-6">
-
-            <h2 class="text-xl font-semibold mb-6">
-                Footer
-            </h2>
-
-            <div class="space-y-6">
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="footer_description">
-                        Deskripsi Footer
-                    </label>
-
-                    <textarea
-                        id="footer_description"
-                        name="footer_description"
-                        rows="3"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
-                    >{{ old('footer_description', $profil->footer_description) }}</textarea>
-                </div>
+            {{-- Google Maps URL --}}
+            <div>
+                <label for="google_maps_url" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    URL Google Maps Embed / Link
+                </label>
+                <input
+                    id="google_maps_url"
+                    type="url"
+                    name="google_maps_url"
+                    value="{{ old('google_maps_url', $profil->google_maps_url) }}"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
+                    placeholder="https://maps.google.com/..."
+                >
             </div>
         </div>
+    </div>
 
-        {{-- Media Sosial --}}
-        <div class="bg-white rounded-xl shadow-md p-6">
+    {{-- Section 5: Footer & Media Sosial --}}
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-base font-bold text-gray-800">Footer & Media Sosial</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Pengaturan teks hak cipta/deskripsi bawah dan akun jejaring sosial.</p>
+        </div>
 
-            <h2 class="text-xl font-semibold mb-6">
-                Media Sosial
-            </h2>
+        <div class="p-6 space-y-6">
+            {{-- Deskripsi Footer --}}
+            <div>
+                <label for="footer_description" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    Deskripsi Footer
+                </label>
+                <textarea
+                    id="footer_description"
+                    name="footer_description"
+                    rows="3"
+                    class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none leading-relaxed"
+                >{{ old('footer_description', $profil->footer_description) }}</textarea>
+            </div>
 
-            <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {{-- Facebook URL --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="facebook_url">
+                    <label for="facebook_url" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                         Facebook URL
                     </label>
-
                     <input
                         id="facebook_url"
                         type="url"
                         name="facebook_url"
                         value="{{ old('facebook_url', $profil->facebook_url) }}"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                        class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
+                        placeholder="https://facebook.com/..."
                     >
                 </div>
 
+                {{-- Twitter URL --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2" for="twitter_url">
+                    <label for="twitter_url" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                         Twitter URL
                     </label>
-
                     <input
                         id="twitter_url"
                         type="url"
                         name="twitter_url"
                         value="{{ old('twitter_url', $profil->twitter_url) }}"
-                        class="w-full border-gray-300 rounded-md shadow-sm focus:ring-yellow-500"
+                        class="w-full px-4 py-2.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-150 outline-none"
+                        placeholder="https://twitter.com/..."
                     >
                 </div>
             </div>
         </div>
+    </div>
 
-        {{-- Tombol --}}
-        <div class="flex justify-start">
+    {{-- Submit Action Bar --}}
+    <div class="flex items-center justify-end pt-2">
+        <button
+            type="submit"
+            class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-sm transition-all duration-150 active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            Simpan Perubahan
+        </button>
+    </div>
 
-            <button
-                type="submit"
-                class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-3 rounded-lg transition"
-            >
-                Simpan Perubahan
-            </button>
-
-        </div>
-
-    </form>
-
-</div>
+</form>
 
 @endsection

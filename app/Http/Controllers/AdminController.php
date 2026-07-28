@@ -129,7 +129,7 @@ class AdminController extends Controller
 
     public function berita()
     {
-        $beritas = Berita::latest()->get();
+        $beritas = Berita::latest()->paginate(10);
 
         return view('admin.berita.index', compact('beritas'));
     }
@@ -207,55 +207,55 @@ class AdminController extends Controller
                 File::delete(public_path('assets/images/' . $berita->gambar));
             }
 
-                $file = $request->file('gambar');
+            $file = $request->file('gambar');
 
-                $namaGambar = time() . '_' . $file->getClientOriginalName();
+            $namaGambar = time() . '_' . $file->getClientOriginalName();
 
-                $file->move(public_path('assets/images'), $namaGambar);
+            $file->move(public_path('assets/images'), $namaGambar);
 
+        }
+
+        $slug = $berita->slug;
+
+        if ($request->judul != $berita->judul) {
+
+            $slug = Str::slug($request->judul);
+
+            $originalSlug = $slug;
+            $counter = 1;
+
+            while (
+                Berita::where('slug', $slug)
+                    ->where('id', '!=', $berita->id)
+                    ->exists()
+            ){
+                $slug = $originalSlug . '-' . $counter;
+                $counter++;
             }
+        
+        }
 
-            $slug = $berita->slug;
+        if ($request->has('is_utama')) {
 
-            if ($request->judul != $berita->judul) {
+            Berita::where('id', '!=', $berita->id)
+                ->where('is_utama', true)
+                ->update([
+                    'is_utama' => false,
+                ]);
 
-                $slug = Str::slug($request->judul);
+        }
 
-                $originalSlug = $slug;
-                $counter = 1;
+        $berita->update([
+            'judul' => $request->judul,
+            'slug' => $slug,
+            'isi' => $request->isi,
+            'gambar' => $namaGambar,
+            'is_utama' => $request->has('is_utama'),
+        ]);
 
-                while (
-                    Berita::where('slug', $slug)
-                        ->where('id', '!=', $berita->id)
-                        ->exists()
-                ){
-                    $slug = $originalSlug . '-' . $counter;
-                    $counter++;
-                }
-            
-            }
-
-            if ($request->has('is_utama')) {
-
-                Berita::where('id', '!=', $berita->id)
-                    ->where('is_utama', true)
-                    ->update([
-                        'is_utama' => false,
-                    ]);
-
-            }
-
-            $berita->update([
-                'judul' => $request->judul,
-                'slug' => $slug,
-                'isi' => $request->isi,
-                'gambar' => $namaGambar,
-                'is_utama' => $request->has('is_utama'),
-            ]);
-
-            return redirect()
-                ->route('admin.berita')
-                ->with('success', 'Berita berhasil diperbarui.');
+        return redirect()
+            ->route('admin.berita')
+            ->with('success', 'Berita berhasil diperbarui.');
     }
 
     public function destroyBerita(Berita $berita)
@@ -273,7 +273,7 @@ class AdminController extends Controller
 
     public function galeri()
     {
-        $galeris = Galeri::latest()->get();
+        $galeris = Galeri::latest()->paginate(10);
 
         return view('admin.galeri.index', compact('galeris'));
     }
@@ -367,7 +367,7 @@ class AdminController extends Controller
 
     public function menu()
     {
-        $menus = Menu::latest()->get();
+        $menus = Menu::latest()->paginate(10);
 
         return view('admin.menu.index', compact('menus'));
     }
@@ -464,7 +464,7 @@ class AdminController extends Controller
 
     public function pesan()
     {
-        $pesans = Pesan::latest()->get();
+        $pesans = Pesan::latest()->paginate(10);
 
         return view('admin.pesan.index', compact('pesans'));
     }

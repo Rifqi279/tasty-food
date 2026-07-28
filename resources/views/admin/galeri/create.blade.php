@@ -1,78 +1,201 @@
 @extends('layouts.admin')
 
+@section('title', 'Tambah Galeri — Tasty Food CMS')
+@section('page-title', 'Tambah Galeri')
+
 @section('content')
-<div class="p-6">
-    <h1 class="text-2xl font-bold">Tambah Galeri</h1>
+
+{{-- Page Header --}}
+<div class="flex items-center gap-4 mb-6">
+    <a href="{{ route('admin.galeri') }}"
+        class="flex-shrink-0 w-9 h-9 rounded-xl border border-gray-200 bg-white flex items-center justify-center
+               text-gray-500 hover:text-gray-800 hover:border-gray-400 transition-all duration-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+    </a>
+    <div>
+        <h2 class="text-xl font-bold text-gray-900">Tambah Galeri</h2>
+        <p class="text-sm text-gray-500 mt-0.5">Tambahkan foto atau media baru ke galeri website.</p>
+    </div>
 </div>
 
-    @if ($errors->any())
-        <div class="mb-4 rounded-lg bg-red-100 border border-red-400 text-red-700 p-4">
-            <ul class="list-disc pl-5">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+{{-- Validation Errors --}}
+@if ($errors->any())
+    <div class="mb-5 bg-white border border-red-200 rounded-xl p-4 shadow-sm">
+        <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-5 h-5 rounded-full bg-red-100 flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-semibold text-gray-800 mb-1.5">Terdapat kesalahan pada form:</p>
+                <ul class="space-y-1">
+                    @foreach ($errors->all() as $error)
+                        <li class="text-sm text-red-600 flex items-center gap-1.5">
+                            <span class="w-1 h-1 rounded-full bg-red-400 flex-shrink-0"></span>
+                            {{ $error }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
-    @endif
+    </div>
+@endif
 
+{{-- Form Card --}}
 <form action="{{ route('admin.galeri.store') }}" method="POST" enctype="multipart/form-data">
-
     @csrf
-    <div class="mb-5">
-        <label class="block mb-2 font-medium">
-            Judul
-        </label>
 
-        <input
-            type="text"
-            name="judul"
-            value="{{ old('judul') }}"
-            class="w-full border rounded-lg px-4 py-2">
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
 
-            @error('judul')
-                <p class="text-red-500 text-sm mt-1">
-                    {{ $message }}
-                </p>
-            @enderror
-    </div>
+        <div class="p-6 space-y-6">
 
-    <div class="mb-5">
-        <label class="block mb-2 font-medium">
-            Gambar
-        </label>
+            {{-- Field: Judul --}}
+            <div>
+                <label for="judul" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Judul Galeri
+                    <span class="text-gray-400 text-xs font-normal ml-1">(opsional)</span>
+                </label>
+                <input
+                    type="text"
+                    id="judul"
+                    name="judul"
+                    value="{{ old('judul') }}"
+                    placeholder="Masukkan judul foto..."
+                    class="w-full px-4 py-3 text-sm text-gray-900 bg-gray-50 border rounded-xl
+                           transition-all duration-200 outline-none placeholder:text-gray-400
+                           {{ $errors->has('judul') ? 'border-red-300 focus:border-red-400 focus:ring-2 focus:ring-red-100' : 'border-gray-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:bg-white' }}">
+                @error('judul')
+                    <p class="mt-1.5 text-xs text-red-500 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        {{ $message }}
+                    </p>
+                @enderror
+            </div>
 
-        <input
-            type="file"
-            name="gambar"
-            class="w-full">
-    </div>
+            {{-- Field: Gambar --}}
+            <div>
+                <label for="gambar" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Gambar
+                    <span class="text-red-400 ml-0.5">*</span>
+                </label>
 
-    <div class="mb-5">
-        <label class="block mb-2 font-medium">
-            Deskripsi
-        </label>
+                <div class="relative">
+                    <input
+                        type="file"
+                        id="gambar"
+                        name="gambar"
+                        accept="image/*"
+                        onchange="previewImage(this, 'preview-gambar')"
+                        class="w-full px-4 py-3 text-sm text-gray-600 bg-gray-50 border border-gray-200 rounded-xl
+                               file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0
+                               file:text-xs file:font-semibold file:bg-gray-900 file:text-white
+                               hover:file:bg-gray-700 file:transition-colors file:cursor-pointer
+                               focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:bg-white
+                               transition-all duration-200 cursor-pointer">
+                </div>
+                <p class="mt-1.5 text-xs text-gray-400">Format: JPG, PNG, WEBP. Maks 2MB.</p>
 
-        <textarea
-            name="deskripsi"
-            rows="8"
-            class="w-full border rounded-lg px-4 py-2">{{ old('deskripsi') }}</textarea>
+                {{-- Preview Gambar --}}
+                <div id="preview-gambar" class="hidden mt-3">
+                    <div class="relative inline-block">
+                        <img id="preview-gambar-img" src="" alt="Preview"
+                            class="h-48 w-auto max-w-sm object-cover rounded-xl border border-gray-200 shadow-sm">
+                        <button type="button"
+                            onclick="removePreview('gambar', 'preview-gambar')"
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 hover:bg-red-600 text-white
+                                   rounded-full flex items-center justify-center transition-colors duration-150 shadow">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="preview-gambar-name" class="mt-2 text-xs text-gray-500"></p>
+                </div>
 
-        @error('deskripsi')
-            <p class="text-red-500 text-sm mt-1">
-                {{ $message }}
-            </p>
-        @enderror
-    </div>
+            </div>
 
-    <div class="flex gap-3">
-        <button
-            type="submit"
-            class="bg-blue-600 text-white px-5 py-2 rounded-lg">
+            {{-- Field: Deskripsi --}}
+            <div>
+                <label for="deskripsi" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Deskripsi
+                    <span class="text-gray-400 text-xs font-normal ml-1">(opsional)</span>
+                </label>
+                <textarea
+                    id="deskripsi"
+                    name="deskripsi"
+                    rows="5"
+                    placeholder="Tulis deskripsi foto..."
+                    class="w-full px-4 py-3 text-sm text-gray-900 bg-gray-50 border rounded-xl
+                           transition-all duration-200 outline-none placeholder:text-gray-400 resize-y
+                           {{ $errors->has('deskripsi') ? 'border-red-300 focus:border-red-400 focus:ring-2 focus:ring-red-100' : 'border-gray-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:bg-white' }}">{{ old('deskripsi') }}</textarea>
+                @error('deskripsi')
+                    <p class="mt-1.5 text-xs text-red-500 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        {{ $message }}
+                    </p>
+                @enderror
+            </div>
 
-            Simpan
-        </button>
+        </div>
+
+        {{-- Form Footer --}}
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+            <a href="{{ route('admin.galeri') }}"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm font-medium text-gray-600
+                       border border-gray-300 bg-white hover:bg-gray-100 hover:text-gray-800
+                       px-5 py-2.5 rounded-xl transition-all duration-200">
+                Batal
+            </a>
+            <button type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm font-semibold text-white
+                       bg-gray-900 hover:bg-gray-700 px-6 py-2.5 rounded-xl transition-colors duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Simpan Galeri
+            </button>
+        </div>
+
     </div>
 
 </form>
+
+<script>
+    function previewImage(input, containerId) {
+        const container = document.getElementById(containerId);
+        const img = document.getElementById(containerId + '-img');
+        const nameEl = document.getElementById(containerId + '-name');
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                img.src = e.target.result;
+                const sizeKB = (file.size / 1024).toFixed(0);
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                nameEl.textContent = file.name + ' (' + (file.size > 1024 * 1024 ? sizeMB + ' MB' : sizeKB + ' KB') + ')';
+                container.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function removePreview(inputId, containerId) {
+        const input = document.getElementById(inputId);
+        const container = document.getElementById(containerId);
+        const img = document.getElementById(containerId + '-img');
+        const nameEl = document.getElementById(containerId + '-name');
+        input.value = '';
+        img.src = '';
+        nameEl.textContent = '';
+        container.classList.add('hidden');
+    }
+</script>
 
 @endsection
