@@ -234,7 +234,7 @@
                 const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
                 nameEl.textContent = file.name + ' (' + (file.size > 1024 * 1024 ? sizeMB + ' MB' : sizeKB + ' KB') + ')';
                 container.classList.remove('hidden');
-                // Redup gambar lama saat ada gambar baru
+
                 if (currentContainer) {
                     currentContainer.style.opacity = '0.4';
                 }
@@ -255,13 +255,12 @@
         img.src = '';
         nameEl.textContent = '';
         container.classList.add('hidden');
-        // Kembalikan gambar lama
+
         if (currentContainer) {
             currentContainer.style.opacity = '1';
         }
     }
 
-    // Checkbox visual sync
     const checkbox = document.getElementById('is_utama');
     if (checkbox) {
         checkbox.addEventListener('change', function () {

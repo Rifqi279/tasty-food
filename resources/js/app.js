@@ -7,13 +7,12 @@ window.Alpine = Alpine;
 Alpine.start();
 
 import Swiper from "swiper";
-// 1. Tambahkan Autoplay di import modules
+
 import { Navigation, Autoplay } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";
 
-// --- LOGIKA MENU SWIPER (TETAP SAMA / TIDAK DIUBAH) ---
 const slides = document.querySelectorAll(".menuSwiper .swiper-slide");
 const totalSlides = slides.length;
 

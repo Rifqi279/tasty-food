@@ -17,7 +17,6 @@
             }
         }
         
-        /* Cadangan: Paksa body menggunakan font-sans yang sudah kita timpa */
         body {
             font-family: 'Montserrat', sans-serif !important;
         }

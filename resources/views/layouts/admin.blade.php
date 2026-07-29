@@ -203,16 +203,6 @@
 
             {{-- Bottom: Lihat Website & Logout --}}
             <div class="px-3 py-4 border-t border-white/10 space-y-1">
-                <a href="{{ url('/') }}" target="_blank"
-                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
-                           text-white/40 hover:text-white/70 hover:bg-white/5 transition-all duration-200">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                    </svg>
-                    Lihat Website
-                </a>
-
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
@@ -314,7 +304,6 @@
             document.body.style.overflow = '';
         }
 
-        // Close sidebar on resize to desktop
         window.addEventListener('resize', function () {
             if (window.innerWidth >= 1024) {
                 overlay.classList.add('hidden');

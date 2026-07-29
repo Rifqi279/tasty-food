@@ -215,7 +215,6 @@
                 nameEl.textContent = file.name + ' (' + (file.size > 1024 * 1024 ? sizeMB + ' MB' : sizeKB + ' KB') + ')';
                 container.classList.remove('hidden');
                 
-                // Redupkan gambar lama saat ada file baru dipilih
                 if (currentContainer) {
                     currentContainer.style.opacity = '0.4';
                 }
@@ -237,7 +236,6 @@
         nameEl.textContent = '';
         container.classList.add('hidden');
         
-        // Kembalikan transparansi gambar lama
         if (currentContainer) {
             currentContainer.style.opacity = '1';
         }
