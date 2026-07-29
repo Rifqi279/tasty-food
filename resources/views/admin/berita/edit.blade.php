@@ -114,7 +114,7 @@
                                focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:bg-white
                                transition-all duration-200 cursor-pointer">
                 </div>
-                <p class="mt-1.5 text-xs text-gray-400">Format: JPG, PNG, WEBP. Maks 2MB.</p>
+                <p class="mt-1.5 text-xs text-gray-400">Format: JPG, PNG, WEBP, AVIF. Maks 5MB.</p>
 
                 {{-- Preview Gambar Baru --}}
                 <div id="preview-gambar" class="hidden mt-3">
