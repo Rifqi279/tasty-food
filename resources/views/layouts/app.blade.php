@@ -25,7 +25,8 @@
 <body class="bg-gray-50 text-gray-800 font-sans antialiased">
 
     @if(!Route::is('home'))
-    <header class="relative bg-cover bg-center h-100 flex flex-col justify-center py-6 px-4 lg:px-12 text-white" style="background-image: url('{{ asset('assets/images/' . $profil->banner_image) }}');">
+    @php($bannerImage = asset('assets/images/' . $profil->banner_image))
+    <header class="relative bg-cover bg-center h-100 flex flex-col justify-center py-6 px-4 lg:px-12 text-white" style="background-image: url('{{ $bannerImage }}');">
         <div class="absolute inset-0 bg-black/40 z-0"></div>
         
         <div class="absolute top-8 left-4 right-4 lg:left-12 lg:right-12 z-10 flex justify-between items-center">

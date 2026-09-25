@@ -63,28 +63,54 @@
                     <tr class="hover:bg-gray-50/70 transition-colors duration-150 {{ $loop->even ? 'bg-gray-50/30' : 'bg-white' }}">
 
                         {{-- No --}}
-                        <td class="px-5 py-4">
-                            <span class="text-sm text-gray-400 font-medium">{{ $loop->iteration }}</span>
+                        <td class="px-5 py-4 relative">
+                            {{-- Line aksen di tepi kiri untuk pesan baru (sesuai tema Amber) --}}
+                            @unless ($pesan->is_read)
+                                <span class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500 rounded-r"></span>
+                            @endunless
+                            <span class="text-sm text-gray-400 font-medium">
+                                {{ $pesans->firstItem() + $loop->index }}
+                            </span>
                         </td>
 
                         {{-- Nama --}}
                         <td class="px-5 py-4">
-                            <p class="text-sm font-semibold text-gray-800 line-clamp-1">{{ $pesan->nama }}</p>
+                            <div class="flex items-center gap-2.5">
+                                @unless ($pesan->is_read)
+                                    <span class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0" title="Belum dibaca"></span>
+                                @endunless
+                                <p class="text-sm font-medium text-gray-800 line-clamp-2">
+                                    {{ $pesan->nama }}
+                                </p>
+                            </div>
                         </td>
 
                         {{-- Email --}}
                         <td class="px-5 py-4">
-                            <span class="text-sm text-gray-600 line-clamp-1">{{ $pesan->email }}</span>
+                            <span class="text-sm text-gray-500 line-clamp-1">
+                                {{ $pesan->email }}
+                            </span>
                         </td>
 
                         {{-- Subjek --}}
                         <td class="px-5 py-4">
-                            <p class="text-sm font-medium text-gray-800 line-clamp-1">{{ $pesan->subjek }}</p>
+                            <div class="flex items-center gap-2">
+                                    <p class="text-sm font-medium text-gray-800 line-clamp-1">
+                                    {{ $pesan->subjek }}
+                                </p>
+                                @unless ($pesan->is_read)
+                                    <span class="inline-flex items-center text-[10px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-200/60">
+                                        Baru
+                                    </span>
+                                @endunless
+                            </div>
                         </td>
 
                         {{-- Tanggal --}}
                         <td class="px-5 py-4">
-                            <span class="text-sm text-gray-500">{{ $pesan->created_at->format('d M Y') }}</span>
+                            <span class="text-sm text-gray-500">
+                                {{ $pesan->created_at->format('d M Y') }}
+                            </span>
                         </td>
 
                         {{-- Aksi --}}
@@ -93,9 +119,9 @@
 
                                 {{-- Detail Button --}}
                                 <a href="{{ route('admin.pesan.show', $pesan) }}"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700
-                                           border border-blue-300 bg-blue-50 hover:bg-blue-100
-                                           px-3 py-1.5 rounded-lg transition-colors duration-150">
+                                     class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700
+                                         border border-amber-300 bg-amber-50 hover:bg-amber-100
+                                         px-3 py-1.5 rounded-lg transition-colors duration-150">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -153,6 +179,12 @@
 
         </table>
     </div>
+
+    @if ($pesans->hasPages())
+        <div class="px-5 py-4 border-t border-gray-200">
+            {{ $pesans->links('vendor.pagination.tasty') }}
+        </div>
+    @endif
 
 </div>
 

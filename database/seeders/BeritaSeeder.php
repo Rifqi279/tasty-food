@@ -9,7 +9,7 @@ class BeritaSeeder extends Seeder
 {
     public function run(): void
     {
-       $beritas = [
+        $beritas = [
             [
                 'judul' => 'Tasty Food Menghadirkan Cita Rasa Berkualitas untuk Setiap Pelanggan',
                 'slug' => 'tasty-food-menghadirkan-cita-rasa-berkualitas-untuk-setiap-pelanggan',

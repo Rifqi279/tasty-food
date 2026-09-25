@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\ProfilController;
 use App\Models\ProfilPerusahaan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
@@ -57,7 +57,7 @@ class AdminProfileImageUploadTest extends TestCase
         ], []);
         $request->setMethod('PUT');
 
-        $response = (new AdminController())->updateProfil($request);
+        $response = (new ProfilController())->updateProfil($request);
 
         $this->assertNotNull(ProfilPerusahaan::first()->hero_image);
         $this->assertSame(302, $response->getStatusCode());

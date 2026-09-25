@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use App\Models\ProfilPerusahaan;
+use App\Models\Pesan;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,7 +23,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function ($view) {
-    $view->with('profil', ProfilPerusahaan::first());
-});
+            $view->with('profil', ProfilPerusahaan::first());
+        });
+
+        View::composer('layouts.admin', function ($view) {
+            $view->with('unreadPesansCount', Pesan::where('is_read', false)->count());
+        });
     }
 }
